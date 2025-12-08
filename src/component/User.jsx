@@ -1,12 +1,12 @@
 import { use, useState } from "react";
+import { Link } from "react-router";
 
 const User = ({ userpromise }) => {
   const userpromisedata = use(userpromise);
-  const[users,setusers]=useState(userpromisedata)
-  console.log(users)
-  console.log(userpromisedata)
+  const [users, setusers] = useState(userpromisedata);
+  // console.log(users)
+  // console.log(userpromisedata)
 
-  
   // hendle form------
   const formhendle = (e) => {
     e.preventDefault();
@@ -27,28 +27,28 @@ const User = ({ userpromise }) => {
       .then((data) => {
         console.log(data);
         if (data.insertedId) {
-          newusers._id=data.insertedId;
-          setusers([...users ,newusers])
+          newusers._id = data.insertedId;
+          setusers([...users, newusers]);
           alert("user added sucessfully");
         }
       });
   };
   // hendle delete -----
-  const hendledelete=(id)=>{
-    console.log(id)
+  const hendledelete = (id) => {
+    console.log(id);
     fetch(`http://localhost:3000/users/${id}`, {
-      method:'DELETE'
+      method: "DELETE",
     })
       .then((res) => res.json())
       .then((data) => {
         console.log("delete data", data);
-        if(data.deletedCount){
-          alert('user has deleted sucssfully')
-          const remining=users.filter(user=>user._id!==id);
-          setusers(remining)
+        if (data.deletedCount) {
+          alert("user has deleted sucssfully");
+          const remining = users.filter((user) => user._id !== id);
+          setusers(remining);
         }
       });
-  }
+  };
   return (
     <div>
       <h1>totall user:{users.length}</h1>
@@ -64,7 +64,10 @@ const User = ({ userpromise }) => {
         <div>
           {users.map((user) => (
             <p key={user._id}>
-              name: {user.name} <button onClick={()=>hendledelete(user._id)}>x</button>
+              name: {user.name}
+              <Link to={`/user/${user._id}`}>Details</Link>
+              <button onClick={() => hendledelete(user._id)}>x</button>
+              <Link to={`/update/${user._id}`}>edit</Link>
             </p>
           ))}
         </div>
